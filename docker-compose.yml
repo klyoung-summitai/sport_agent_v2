@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  sports-agent:
+    build: .
+    ports:
+      - "8000:8000"
+      - "5678:5678"
+    environment:
+      - SPORTS_API_KEY=${SPORTS_API_KEY}
+      - SPORTS_API_URL=${SPORTS_API_URL}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    volumes:
+      - ./app:/app/app
+    restart: unless-stopped
